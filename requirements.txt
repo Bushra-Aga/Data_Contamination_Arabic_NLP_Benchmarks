@@ -1,1 +1,16 @@
-
+numpy
+pandas
+scipy
+torch
+transformers
+accelerate
+peft
+bitsandbytes
+sentencepiece
+protobuf
+huggingface_hub
+sacrebleu
+rouge-score
+rank-bm25
+scikit-learn
+matplotlib
