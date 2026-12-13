@@ -9,8 +9,11 @@ bitsandbytes
 sentencepiece
 protobuf
 huggingface_hub
+datasets
+sentence-transformers
 sacrebleu
 rouge-score
 rank-bm25
 scikit-learn
 matplotlib
+tqdm
