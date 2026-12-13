@@ -9,6 +9,7 @@ Empirical codebase and experimental notebooks for evaluating data contamination 
 │   └── config.yaml                      # Shared experiment settings, revisions, and paths
 ├── data/
 │   └── arabicmmlu_sample_v3_frozen.csv  # Frozen ArabicMMLU sample for reproducible runs
+    └── e4_paired_masked_dataset.csv     # paired masked dataset (used in TS-Guessing /exp3)
 ├── notebooks/
 │   ├── exp1_retrieval.ipynb             # ArabicMMLU natural lexical overlap (BM25 + windows)
 │   ├── exp2_retrieval.ipynb             # DialectalArabicMMLU natural lexical overlap
@@ -17,7 +18,7 @@ Empirical codebase and experimental notebooks for evaluating data contamination 
 │   └── exp3_semantic_hybrid.ipynb       # Late fusion of lexical maxima and BGE-M3 similarity
 ├── src/
 │   ├── __init__.py
-│   ├── arabic_text_and_metrics.py       # Arabic text normalization, ROUGE-L, chrF, EM, containment
+│   ├── metrics_utils_patched.py         # Arabic text normalization, ROUGE-L, chrF, EM, containment
 │   ├── retrieval_pipeline.py            # Sliding windows, pair/passage scoring, and worker functions
 │   └── ts_guessing_pipeline.py          # TS-Guessing and QLoRA evaluation pipeline
 ├── requirements.txt
