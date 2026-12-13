@@ -1,1 +1,49 @@
+project:
+  name: arabic-benchmark-contamination
+  seed: 42
 
+retrieval:
+  dialectal_n: 300
+  article_fraction: 0.1
+  chunk_words: 150
+  retrieval_depths:
+    - 1
+    - 5
+    - 10
+  benchmark: MBZUAI/Dialectal-Arabic-MMLU
+  wikipedia: wikimedia/wikipedia
+  wiki_config: 20231101.ar
+
+semantic_hybrid:
+  model: BAAI/bge-m3
+  model_revision: 5617a9f61b028005a4858fdac845db406aefb181
+  max_seq_length: 8192
+  block_size: 16
+  batch_size: 32
+  weights:
+    - 0.0
+    - 0.25
+    - 0.5
+    - 0.75
+    - 1.0
+  fpr_budget: 0.05
+
+ts_guessing:
+  base_model_id: FreedomIntelligence/AceGPT-7B-chat
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  n_shots: 3
+  max_len: 1024
+  batch_size: 2
+  grad_accum: 8
+  learning_rate: 0.0002
+  epochs: 5
+  dialects:
+    - KSA
+    - EGY
+    - MAG
+
+paths:
+  sample_v3_frozen: data/arabicmmlu_sample_v3_frozen.csv
+  dialectal_msa_300: data/dialectal_mmlu_msa_300.csv
+  e4_paired_masked: data/e4_paired_masked_dataset.csv
